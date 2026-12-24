@@ -5,7 +5,7 @@ const { join } = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { parts, layout } = require("../src/render.cjs");
 
-test("inline, display, AMS and Russian prose", () => {
+test("inline, display, AMS and English prose", () => {
   const text = fs.readFileSync(join(__dirname, "../demo.md"), "utf8");
   const doc = layout(text, 580);
   assert.equal(doc.count, 5);
