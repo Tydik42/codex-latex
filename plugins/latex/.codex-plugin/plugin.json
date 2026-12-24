@@ -1,0 +1,6 @@
+{
+  "name": "latex",
+  "version": "1.0.0",
+  "description": "View typeset math from completed Codex answers in Kitty with codex-latex.",
+  "hooks": "./hooks/hooks.json"
+}
