@@ -147,10 +147,10 @@ function escapeXML(s) {
     .replaceAll(">", "&gt;");
 }
 
-function layout(text, width, size = 21) {
+function layout(text, width, size = 21, compact = false) {
   const doc = engine(),
     rows = [];
-  const margin = Math.min(24, width / 12),
+  const margin = compact ? 3 : Math.min(24, width / 12),
     max = width - 2 * margin;
   const step = size * 0.6;
   let line = [],
@@ -253,7 +253,7 @@ function layout(text, width, size = 21) {
         ')">' +
         content +
         "</g></svg>";
-      return new Resvg(svg, { background: "#111827", font }).render().asPng();
+      return new Resvg(svg, { background: compact ? "transparent" : "#111827", font }).render().asPng();
     },
   };
 }
